@@ -1,0 +1,60 @@
+{
+    "549057": {
+        "account_number": "549057",
+        "holder_name": "Adtya Gupta",
+        "pin": "1234",
+        "balance": 9000.0,
+        "history": [
+            {
+                "timestamp": "2026-12-01 16:54:58",
+                "type": "DEPOSIT",
+                "amount": 10000.0,
+                "balance_after": 10000.0,
+                "note": "Initial Deposit"
+            },
+            {
+                "timestamp": "2026-12-01 16:56:15",
+                "type": "DEPOSIT",
+                "amount": 2000.0,
+                "balance_after": 12000.0,
+                "note": "Cash/Online Deposit"
+            },
+            {
+                "timestamp": "2026-12-01 16:56:30",
+                "type": "WITHDRAWAL",
+                "amount": 1000.0,
+                "balance_after": 11000.0,
+                "note": "Cash/ATM Withdrawal"
+            },
+            {
+                "timestamp": "2026-12-01 16:57:51",
+                "type": "TRANSFER OUT",
+                "amount": 2000.0,
+                "balance_after": 9000.0,
+                "note": "To Prem Prakash (284716)"
+            }
+        ]
+    },
+    "284716": {
+        "account_number": "284716",
+        "holder_name": "Prem Prakash",
+        "pin": "4321",
+        "balance": 3000.0,
+        "history": [
+            {
+                "timestamp": "2026-12-01 16:57:15",
+                "type": "DEPOSIT",
+                "amount": 1000.0,
+                "balance_after": 1000.0,
+                "note": "Initial Deposit"
+            },
+            {
+                "timestamp": "2026-12-01 16:57:51",
+                "type": "TRANSFER IN",
+                "amount": 2000.0,
+                "balance_after": 3000.0,
+                "note": "From Adtya Gupta (549057)"
+            }
+        ]
+    }
+}
