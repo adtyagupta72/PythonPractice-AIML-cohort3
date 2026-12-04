@@ -856,6 +856,7 @@ roll number         Name        Address
 #     print("Hello RollNumber", rollNo, " ", firstName)
 
 # name = input("Enter your name :")
+# Name = "wkvjb"
 # roll = int(input("Enter your rollNumber :"))
 # greetWithDetails(name, roll)
 # greetWithDetails(roll, name)
@@ -1599,3 +1600,62 @@ Text file analyser
 #     print(atr, end="")
 #     print(".", end="")
 
+'''
+Camel Casing
+
+Variable - name         myFullName  => myfullname  X 
+Function - name()       myFullName()  => myfullname X
+Class - Name            MyFullName
+Object - nameObj        myFullNameObj
+
+Snake Casing
+
+Variable - name         my_full_name
+Function - name()       my_full_name()  => myfullname X
+Class - Name            My_Full_Name
+Object - nameObj        my_full_name_obj
+
+'''
+
+# class MyFirstClass:
+#     pass
+
+# myFirstClassObj = MyFirstClass()        #=> default constructor
+'''
+() calls the constructor of the class
+MyFirstClass - tells, which data type's object should be created
+MyFirstClass() - collectovely creates a object and stores on a mememory address
+= The memory address is given to the variable on left using assignment operator
+myFirstClassObj is the variable sotring the object location, so this can be called as an object now. 
+'''
+# print("myFirstClassObj: ", myFirstClassObj)
+# print("type(myFirstClassObj): ", type(myFirstClassObj))
+
+# stack = []
+# def push(val):
+#     stack.append(val)
+# def pop():
+#     val = stack[-1]
+#     del stack[-1]
+#     return val
+# push(3)
+# print(stack)
+# push(2)
+# print(stack)
+# push(1)
+# print(stack)
+# print(pop())
+# print(stack)
+# print(pop())
+# print(stack)
+# print(pop())
+# print(stack)
+
+class Stack:
+    def __init__(self):
+        print("This is constructor from Stack!")
+        pass
+
+print("--------------")
+stackObj = Stack()
+print("--------------")
