@@ -1651,11 +1651,90 @@ myFirstClassObj is the variable sotring the object location, so this can be call
 # print(pop())
 # print(stack)
 
+# class Stack:
+#     def __init__(self, A):  #self points to current instance
+#         print("This is constructor from Stack!")
+#         self.a = A
+
+# print("--------------")
+# stackObj = Stack() # implecitly current instance is sent in first param
+# print(stackObj)
+# print(stackObj.a)
+# stackObj1 = Stack(20)
+# print(stackObj1)
+# print(stackObj1.a)
+# stackObj2 = Stack(30)
+# print(stackObj2)
+# print(stackObj2.a)
+# stackObj3 = Stack(40)
+# print(stackObj3)
+# print(stackObj3.a)
+# stackObj4 = Stack(50)
+# print(stackObj4)
+# print(stackObj4.a)
+# stackObj5 = Stack(60)
+# print(stackObj5)
+# print(stackObj5.a)
+# stackObj6 = Stack(70)
+# print(stackObj6)
+# print(stackObj6.a)
+# print("--------------")
+# [ 10, 20, 30 ]
 class Stack:
     def __init__(self):
         print("This is constructor from Stack!")
-        pass
+        self.stack_list = []
 
-print("--------------")
-stackObj = Stack()
-print("--------------")
+    def push(self, item):
+        self.stack_list.append(item)
+
+    def pop(self):
+        deleted = self.stack_list[-1]
+        del self.stack_list[-1]
+        return deleted
+
+    def print(self):
+        print(f"Stack: {self.stack_list} Length: {len(self.stack_list)}")
+
+stack = Stack()
+stack.print()
+
+stack.push(10)
+stack.push(20)
+stack.push(30)
+stack.print()
+
+val = stack.pop()
+stack.print()
+
+# stack1 = Stack()
+# stack1.push(stack.pop())
+# stack1.print()
+# stack.print()
+
+class AddingStack(Stack):
+    def __init__(self):
+        super().__init__()
+        self.__sum = 0
+
+    def getSum(self):
+        return self.__sum
+
+    def push(self, item):
+        self.__sum += item
+        super().push(item)
+    
+    def pop(self):
+        item = self.stack_list[-1]
+        self.__sum -= item
+        return super().pop()
+
+newAddingStackObj = AddingStack()
+newAddingStackObj.push(100)
+newAddingStackObj.push(200)
+newAddingStackObj.push(300)
+newAddingStackObj.print()
+print(newAddingStackObj.getSum())
+newAddingStackObj.pop()
+newAddingStackObj.print()
+print(newAddingStackObj.getSum())
