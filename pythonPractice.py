@@ -1680,61 +1680,106 @@ myFirstClassObj is the variable sotring the object location, so this can be call
 # print(stackObj6.a)
 # print("--------------")
 # [ 10, 20, 30 ]
-class Stack:
-    def __init__(self):
-        print("This is constructor from Stack!")
-        self.stack_list = []
+# class Stack:
+#     def __init__(self):
+#         print("This is constructor from Stack!")
+#         self.stack_list = []
 
-    def push(self, item):
-        self.stack_list.append(item)
+#     def push(self, item):
+#         self.stack_list.append(item)
 
-    def pop(self):
-        deleted = self.stack_list[-1]
-        del self.stack_list[-1]
-        return deleted
+#     def pop(self):
+#         deleted = self.stack_list[-1]
+#         del self.stack_list[-1]
+#         return deleted
 
-    def print(self):
-        print(f"Stack: {self.stack_list} Length: {len(self.stack_list)}")
+#     def print(self):
+#         print(f"Stack: {self.stack_list} Length: {len(self.stack_list)}")
 
-stack = Stack()
-stack.print()
+# stack = Stack()
+# stack.print()
 
-stack.push(10)
-stack.push(20)
-stack.push(30)
-stack.print()
+# stack.push(10)
+# stack.push(20)
+# stack.push(30)
+# stack.print()
 
-val = stack.pop()
-stack.print()
+# val = stack.pop()
+# stack.print()
 
 # stack1 = Stack()
 # stack1.push(stack.pop())
 # stack1.print()
 # stack.print()
 
-class AddingStack(Stack):
-    def __init__(self):
-        super().__init__()
-        self.__sum = 0
+# class AddingStack(Stack):
+#     def __init__(self):
+#         super().__init__()
+#         self.__sum = 0  #instance variable
 
-    def getSum(self):
-        return self.__sum
+#     def getSum(self):
+#         return self.__sum
 
-    def push(self, item):
-        self.__sum += item
-        super().push(item)
+#     def push(self, item):
+#         self.__sum += item
+#         super().push(item)
     
-    def pop(self):
-        item = self.stack_list[-1]
-        self.__sum -= item
-        return super().pop()
+#     def pop(self):
+#         item = self.stack_list[-1]
+#         self.__sum -= item
+#         return super().pop()
 
-newAddingStackObj = AddingStack()
-newAddingStackObj.push(100)
-newAddingStackObj.push(200)
-newAddingStackObj.push(300)
-newAddingStackObj.print()
-print(newAddingStackObj.getSum())
-newAddingStackObj.pop()
-newAddingStackObj.print()
-print(newAddingStackObj.getSum())
+# newAddingStackObj = AddingStack()
+# newAddingStackObj.push(100)
+# newAddingStackObj.push(200)
+# newAddingStackObj.push(300)
+# newAddingStackObj.print()
+# print(newAddingStackObj.getSum())
+# newAddingStackObj.pop()
+# newAddingStackObj.print()
+# print(newAddingStackObj.getSum())
+
+# newAddingStackObj.a = 20    #instance variable
+# newAddingStackObj.b = 30    #instance variable
+
+# print(f"newAddingStackObj.a: {newAddingStackObj.a}")
+# # del newAddingStackObj.a
+# # print(f"newAddingStackObj.a: {newAddingStackObj.a}")
+
+# newAddingStackObj.a = 40
+# print(f"newAddingStackObj.a: {newAddingStackObj.a}")
+# print("-------------")
+# print("obj.__dict__: ", newAddingStackObj.__dict__)
+
+# newAddingStackObj1 = AddingStack()
+
+class Student:
+    __count = 0       #Class variable
+    def __init__(self, name, age):
+        if name == "":
+            # print("name is required")
+            name = "EmptyName"
+        Student.__count += 1
+        self.name = name
+        self.age = age
+
+    def print(self):
+        print(f"Name: {self.name}, Age: {self.age}")
+
+ankit = Student("Ankit", 20)
+
+print(ankit.__dict__)
+print(f"Students created: {ankit._Student__count}")
+
+abhishek = Student("Abhishek", 21)
+# abhishek.name = "Abhishek"
+# abhishek.age = 21
+
+print(abhishek.__dict__)
+print(f"Students created: {abhishek._Student__count}")
+print(Student.__dict__)
+try:
+    mayur = Student()
+    print(mayur.__dict__)
+except:
+    print("The mayur object is not created yet!")
