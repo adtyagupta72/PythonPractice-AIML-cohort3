@@ -1768,18 +1768,36 @@ class Student:
 
 ankit = Student("Ankit", 20)
 
-print(ankit.__dict__)
-print(f"Students created: {ankit._Student__count}")
+# print(ankit.__dict__)
+# print(f"Students created: {ankit._Student__count}")
 
 abhishek = Student("Abhishek", 21)
 # abhishek.name = "Abhishek"
 # abhishek.age = 21
 
-print(abhishek.__dict__)
-print(f"Students created: {abhishek._Student__count}")
-print(Student.__dict__)
-try:
-    mayur = Student()
-    print(mayur.__dict__)
-except:
-    print("The mayur object is not created yet!")
+# print(abhishek.__dict__)
+# print(f"Students created: {abhishek._Student__count}")
+# print(Student.__dict__)
+# try:
+#     mayur = Student()
+#     print(mayur.__dict__)
+# except:
+#     print("The mayur object is not created yet!")
+
+
+print("Is name exsiting in Ankit object", hasattr(ankit, "name"))
+print("Is name exsiting in abhishek object", hasattr(abhishek, "name"))
+
+print("Is abc exsiting in Ankit object", hasattr(ankit, "abc"))
+
+if hasattr(ankit, "name"):
+    print("Name: ", ankit.name)
+else:
+    print("Name does not exist for Ankit!")
+
+
+if hasattr(ankit, "abc"):
+    print("abc: ", ankit.abc)
+else:
+    print("abc does not exist for Ankit!")
+
