@@ -1753,25 +1753,25 @@ myFirstClassObj is the variable sotring the object location, so this can be call
 
 # newAddingStackObj1 = AddingStack()
 
-class Student:
-    __count = 0       #Class variable
-    def __init__(self, name, age):
-        if name == "":
-            # print("name is required")
-            name = "EmptyName"
-        Student.__count += 1
-        self.name = name
-        self.age = age
+# class Student:
+#     __count = 0       #Class variable
+#     def __init__(self, name, age):
+#         if name == "":
+#             # print("name is required")
+#             name = "EmptyName"
+#         Student.__count += 1
+#         self.name = name
+#         self.age = age
 
-    def print(self):
-        print(f"Name: {self.name}, Age: {self.age}")
+#     def print(self):
+#         print(f"Name: {self.name}, Age: {self.age}")
 
-ankit = Student("Ankit", 20)
+# ankit = Student("Ankit", 20)
 
 # print(ankit.__dict__)
 # print(f"Students created: {ankit._Student__count}")
 
-abhishek = Student("Abhishek", 21)
+# abhishek = Student("Abhishek", 21)
 # abhishek.name = "Abhishek"
 # abhishek.age = 21
 
@@ -1785,19 +1785,38 @@ abhishek = Student("Abhishek", 21)
 #     print("The mayur object is not created yet!")
 
 
-print("Is name exsiting in Ankit object", hasattr(ankit, "name"))
-print("Is name exsiting in abhishek object", hasattr(abhishek, "name"))
+# print("Is name exsiting in Ankit object", hasattr(ankit, "name"))
+# print("Is name exsiting in abhishek object", hasattr(abhishek, "name"))
 
-print("Is abc exsiting in Ankit object", hasattr(ankit, "abc"))
+# print("Is abc exsiting in Ankit object", hasattr(ankit, "abc"))
 
-if hasattr(ankit, "name"):
-    print("Name: ", ankit.name)
-else:
-    print("Name does not exist for Ankit!")
+# if hasattr(ankit, "name"):
+#     print("Name: ", ankit.name)
+# else:
+#     print("Name does not exist for Ankit!")
 
 
-if hasattr(ankit, "abc"):
-    print("abc: ", ankit.abc)
-else:
-    print("abc does not exist for Ankit!")
+# if hasattr(ankit, "abc"):
+#     print("abc: ", ankit.abc)
+# else:
+#     print("abc does not exist for Ankit!")
+
+class MyClass:
+    def __init__(self):
+        self.a = 0
+
+    def method(self, b):
+        print("Method is executed for a:", self.a)
+        self.b = b
+        print("b:", self.b)
+        self.a = self.a + self.b
+        print("a:", self.a)
+
+obj = MyClass()
+obj.a = 10
+obj.method(1)
+
+obj1 = MyClass()
+obj1.a = 100
+obj1.method(2)
 
