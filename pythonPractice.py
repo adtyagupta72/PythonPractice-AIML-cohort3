@@ -1801,22 +1801,102 @@ myFirstClassObj is the variable sotring the object location, so this can be call
 # else:
 #     print("abc does not exist for Ankit!")
 
-class MyClass:
-    def __init__(self):
-        self.a = 0
+# class MyClass:
+#     test = "This is a Test!"
+#     def __init__(self):
+#         self.a = 0          # Instance Variable
 
-    def method(self, b):
-        print("Method is executed for a:", self.a)
-        self.b = b
-        print("b:", self.b)
-        self.a = self.a + self.b
-        print("a:", self.a)
+#     def method(self, b = 5):
+#         print("Method is executed for a:", self.a)
+#         self.b = b          # Instance Variable
+#         print("b:", self.b)
+#         self.a = self.a + self.b
+#         print("a:", self.a)
+#         self.second_method()
 
-obj = MyClass()
-obj.a = 10
-obj.method(1)
+#     def second_method(self):
+#         print("From second method!")
 
-obj1 = MyClass()
-obj1.a = 100
-obj1.method(2)
+#     def visible(self):
+#         print("Visible!")
+
+#     def __hidden(self):
+#         print("Hidden")
+
+# obj = MyClass()
+# obj.a = 10
+# # print(obj.__name__)
+# print(MyClass.__name__)     #built-in Variable in class
+# print(type(obj).__name__)
+
+# print(obj.__module__)
+# print(MyClass.__module__)
+# #obj.method(1)
+#obj.method()
+
+#obj.visible()
+# try:
+#     obj.__hidden()
+# except:
+#     print("Failed to call hidden method")
+# finally:
+#     obj._MyClass__hidden()      # Name Mangling
+
+# print(obj.__dict__)     # Built-in Attribute
+# print(MyClass.__dict__)
+
+
+
+# obj.c = 30          # Instance Variable
+# print(obj.c)
+
+# obj1 = MyClass()
+# obj1.a = 100
+# obj1.method(2)
+
+
+# class SuperOne:
+#     pass
+
+# class SuperTwo:
+#     pass
+
+# class Sub(SuperOne, SuperTwo):
+#     pass
+
+# print(SuperOne.__bases__)       # object
+# print(SuperTwo.__bases__)
+# print(Sub.__bases__)
+
+
+# def printBases(cls):
+#     print('( ', end='')
+#     for x in cls.__bases__:
+#         print(x.__name__, end=' ')
+#     print(')')
+
+# printBases(SuperOne)
+# printBases(SuperTwo)
+# printBases(Sub)
+
+
+class MyClass: #define a very simple class...
+    pass
+obj = MyClass() #through 11: ... and fill it with some attributes;
+obj.a = 1
+obj.b = 2
+obj.i = 3
+obj.ireal = 3.5
+obj.integer = 4
+obj.z = 5
+def incIntsI(obj): #this is our function!
+    for name in obj.__dict__.keys(): #scan the dict attribute, looking for all attribute names;
+        if name.startswith('i'): #if a name starts with i...
+            val = getattr(obj, name) #... use the getattr() function to get its current value; note: getattr() takes two arguments: an object, and its property name (as a string), and returns the current attribute's value;
+            if isinstance(val, int): #check if the value is of type integer, and use the function isinstance() for this purpose (we'll discuss this later);
+                setattr(obj, name, val + 1) #if the check goes well, increment the property's value by making use of the setattr() function; the function takes three arguments: an object, the property name (as a string), and the property's new value.
+
+print(obj.__dict__)
+incIntsI(obj)
+print(obj.__dict__)
 
