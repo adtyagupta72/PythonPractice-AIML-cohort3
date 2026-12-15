@@ -1880,23 +1880,149 @@ myFirstClassObj is the variable sotring the object location, so this can be call
 # printBases(Sub)
 
 
-class MyClass: #define a very simple class...
-    pass
-obj = MyClass() #through 11: ... and fill it with some attributes;
-obj.a = 1
-obj.b = 2
-obj.i = 3
-obj.ireal = 3.5
-obj.integer = 4
-obj.z = 5
-def incIntsI(obj): #this is our function!
-    for name in obj.__dict__.keys(): #scan the dict attribute, looking for all attribute names;
-        if name.startswith('i'): #if a name starts with i...
-            val = getattr(obj, name) #... use the getattr() function to get its current value; note: getattr() takes two arguments: an object, and its property name (as a string), and returns the current attribute's value;
-            if isinstance(val, int): #check if the value is of type integer, and use the function isinstance() for this purpose (we'll discuss this later);
-                setattr(obj, name, val + 1) #if the check goes well, increment the property's value by making use of the setattr() function; the function takes three arguments: an object, the property name (as a string), and the property's new value.
+# class MyClass: #define a very simple class...
+#     pass
+# obj = MyClass() #through 11: ... and fill it with some attributes;
+# obj.a = 1
+# obj.b = 2
+# obj.i = 3
+# obj.ireal = 3.5
+# obj.integer = 4
+# obj.z = 5
+# def incIntsI(obj): #this is our function!
+#     for name in obj.__dict__.keys():
+#         if name.startswith('i'): 
+#             val = getattr(obj, name)
+#             if isinstance(val, int): 
+#                 setattr(obj, name, val + 1) 
 
-print(obj.__dict__)
-incIntsI(obj)
-print(obj.__dict__)
+# print("Key of obj: ", obj.__dict__.keys())  
+# print(obj.__dict__)
+# incIntsI(obj)
+# print(obj.__dict__)
+'''
+Write expressions to set the third bit of an integer using bitwise OR and to test it using AND
+The third bit is the bit with value 4 (1 << 2). First test it with AND then set it with OR. Print Third bit was already set: <True/False> and then after setting third bit: <number>
 
+n = 10 / 4 / 1019
+Expected output: 
+F, 14
+T, 4
+F, 1023
+
+=========================
+n = 10
+was_set = bool(n & (1 << 2))
+ne = n | (1 << 2)
+print("Third bit was already set:", was_set)
+print("After setting third bit: ", ne)
+
+and 
+& AND => Bitwise and operator
+| OR => Bitwise or operator
+n == 10 and n < 11
+
+a   b   a&b
+T   T   T
+T   F   F
+F   T   F
+F   F   F   
+
+'''
+
+# def a():
+#     global A
+#     A = 10
+#     pass
+
+# def b(AP):
+#     A
+#     a()
+
+# def c():
+#     num+""
+#     a()
+#     b()
+
+# c()
+
+# num = 10
+
+# class Star:
+#     def __init__(self, name, galaxy):
+#         self.name = name
+#         self.galaxy = galaxy
+
+#     def __str__(self):
+#         return f"Name: {self.name}, Galaxy: {self.galaxy}"
+
+# myStar = Star("Sun", "Milky Way")
+# print(myStar)
+
+# class Vehicle:
+#     pass
+# class LandVehicle(Vehicle):
+#     pass
+# class TrackedVehicle(LandVehicle):
+#     pass
+# for cls1 in [Vehicle, LandVehicle, TrackedVehicle]:
+#     for cls2 in [Vehicle, LandVehicle, TrackedVehicle]:
+#         print(issubclass(cls1, cls2), end="\t")
+#     print()
+
+# print("===============")
+
+# my_vehicle = Vehicle()
+# my_land_vehicle = LandVehicle()
+# my_tracked_vehicle = TrackedVehicle()
+# for obj in [my_vehicle, my_land_vehicle, my_tracked_vehicle]:
+#     for cls in [Vehicle, LandVehicle, TrackedVehicle]:
+#         print(isinstance(obj, cls), end="\t")
+#     print()
+
+'''
+A -> B,E -> C,D
+
+C <- A
+D <- A
+E <- A
+B <- A
+
+B <- C X
+E <- C X
+'''
+
+# class SampleClass:
+#     def __init__(self, val):
+#         self.val = val
+
+# object_1 = SampleClass(0)
+# object_2 = SampleClass(2)
+
+# object_3 = object_1
+
+# object_3.val += 1
+
+# print(object_1 is object_2)
+# print(object_2 is object_3)
+# print(object_3 is object_1)
+
+# print(object_1.val, object_2.val, object_3.val)
+
+# string_1 = "Mary had a little "
+# string_2 = "Mary had a little lamb"
+# string_1 += "lamb"
+# print(string_1 == string_2, string_1 is string_2)
+
+
+class Vehicle:
+    def __init__(self):
+        self.type = ""
+        self.registration = ""
+
+class LandVehicle(Vehicle):
+    def __init__(self):
+        super().__init__()
+        self.wheelNumber = 0
+
+car = LandVehicle()
