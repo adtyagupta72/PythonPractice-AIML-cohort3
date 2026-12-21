@@ -2110,18 +2110,97 @@ E <- C X
 # obj = Sub()
 # print(obj.var, obj.var_left, obj.var_right, obj.fun())
 
-class One:
-    def do_it(self):
-        print("do_it from One")
+# class One:
+#     def do_it(self):
+#         print("do_it from One")
 
-    def doanything(self):
-        self.do_it()
+#     def doanything(self):
+#         self.do_it()
 
-class Two(One):
-    def do_it(self):
-        print("do_it from Two")
-one = One()
-two = Two()
-one.doanything() 
-two.doanything()
+# class Two(One):
+#     def do_it(self):
+#         print("do_it from Two")
+# one = One()
+# two = Two()
+# one.doanything() 
+# two.doanything()
 
+# import time
+# class Tracks:
+#     def change_direction(self, left, on):
+#         print("tracks: ", left, on)
+
+# class Wheels:
+#     def change_direction(self, left, on):
+#         print("wheels: ", left, on)
+
+# class Vehicle:
+#     def __init__(self, controller):
+#         self.controller = controller 
+#     def turn(self, left):
+#         self.controller.change_direction(left, True)
+#         time.sleep(0.25)
+#         self.controller.change_direction(left, False)
+# wheeled = Vehicle(Wheels())
+# tracked = Vehicle(Tracks())
+# wheeled.turn(True)
+# tracked.turn(False)
+
+# from datetime import datetime
+
+# currentDateTime = datetime.now()
+# print(currentDateTime)
+# currentDateTime = currentDateTime.strftime("%d-%m-%Y %H:%M:%S")
+# print(currentDateTime)
+
+# class Top:
+#     def m_top(self):
+#         print("top")
+# class Middle(Top):
+#     def m_middle(self):
+#         print("middle")
+
+# class Bottom(Top, Middle):  # Wrong order!
+#     def m_bottom(self):
+#         print("bottom")
+
+class Top:
+    def m_top(self):
+        print("top")
+
+class Middle_Left(Top):
+    def m_middle(self):
+        print("middle_left")
+
+class Middle_Right(Top):
+    def m_middle(self):
+        print("middle_right")
+
+class Bottom(Middle_Right, Middle_Left):
+    def m_bottom(self):
+        print("bottom") 
+object = Bottom()
+object.m_bottom()
+object.m_middle()
+object.m_top()
+
+# class Top:
+#     def m_top(self):
+#         print("top")
+
+# class Middle_Left(Top):
+#     def m_middle(self):
+#         print("middle_left")        
+
+# class Middle_Right(Top):
+#     def m_middle(self):
+#         print("middle_right")  
+
+# class Bottom(Middle_Left,Middle_Right):
+#     def m_bottom(self):
+#         print("bottom")        
+
+# object = Bottom()
+# object.m_bottom()
+# object.m_middle()
+# object.m_top()
